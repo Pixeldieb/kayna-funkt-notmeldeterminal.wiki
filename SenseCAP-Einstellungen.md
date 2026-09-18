@@ -2,7 +2,7 @@
 
 Stand: 2026-09-18. Neue PIN-geschützte Einstellungen-Seite, entstanden aus einem
 strukturierten Testprotokoll-Durchgang durch die komplette UI. Technische Details in
-[`src/sensecap/README.md`](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/blob/feature/sensecap-indicator/src/sensecap/README.md).
+[`src/sensecap/README.md`](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/feature/sensecap-indicator/src/sensecap/README.md).
 
 ## Was jetzt geht
 
@@ -46,4 +46,4 @@ sind." Im weiteren Verlauf kamen die konkreten Einstellungs-Inhalte (Testmodus, 
 Leitstelle) aus separaten Fix-Plan-Punkten (A5/D4/D5/B3) dazu, die alle denselben
 neuen Screen sinnvoll zusammenfassen.
 
-Siehe auch: [Projekt-Status](Projekt-Status), [SenseCAP-Meshtastic](SenseCAP-Meshtastic).
+Siehe auch: [UI-Bedienkonzept](UI-Bedienkonzept), [Roadmap](Roadmap), [SenseCAP-Meshtastic](SenseCAP-Meshtastic).

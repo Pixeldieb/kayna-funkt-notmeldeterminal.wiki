@@ -1,6 +1,6 @@
 # SenseCAP Indicator — Meshtastic-Integration
 
-Stand: 2026-09-18. Vollständige technische Details mit Quellenangaben pro Konstante stehen in [`src/sensecap/README.md`](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/blob/feature/sensecap-indicator/src/sensecap/README.md) (Abschnitt 5) und in [Issue #36](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/36). Diese Seite ist die kompakte Zusammenfassung.
+Stand: 2026-09-18. Vollständige technische Details mit Quellenangaben pro Konstante stehen in [`src/sensecap/README.md`](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/feature/sensecap-indicator/src/sensecap/README.md) (Abschnitt 5) und in [Issue #36](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/36). Diese Seite ist die kompakte Zusammenfassung.
 
 ## Was funktioniert (verifiziert gegen ein echtes Meshtastic-Gerät)
 
@@ -35,19 +35,9 @@ zusätzlich mit Prüfung dass das ACK wirklich vom konfigurierten Leitstellen-No
 kommt. Das alte Transport-ACK wird weiterhin geloggt (Diagnosewert), zählt aber nicht
 mehr für Erfolg.
 
-## Weitere Plattform-Erkenntnisse (2026-09-18)
-
-- **SQLite/SPIFFS bricht bei bestimmten Query-Formen**: Queries mit WHERE-Klausel
-  (selbst trivial) oder `ORDER BY` ohne `LIMIT` schlagen auf diesem Sqlite3Esp32-Setup
-  mit "disk I/O error" fehl, sobald eine Tabelle ein paar Dutzend Zeilen hat — nur
-  `ORDER BY x DESC LIMIT n` ganz ohne WHERE ist zuverlässig. Ausführlich dokumentiert
-  als Kommentar in `src/common/lage_db.cpp`.
-- **LVGL-Refreshrate war zu aggressiv für das Panel**: `full_refresh=1` (siehe
-  SenseCAP-README Abschnitt 2) bedeutet jede UI-Änderung löst einen kompletten Flush
-  aus, der auf die reale Panel-Framerate (~23ms) synchronisiert wartet — bei einer
-  LVGL-Zielrate von 10ms ("100fps") hat LVGL staendig schneller geflusht als die
-  Hardware liefern konnte, was sichtbares Flackern begünstigt hat. Auf 33ms (~30fps)
-  korrigiert.
+Zwei weitere Plattform-Bugs wurden in derselben Session gefunden, gehören aber nicht
+zum Meshtastic-Protokoll selbst — siehe [Hardware-Bringup](Hardware-Bringup)
+(SQLite/SPIFFS-Query-Einschränkung, LVGL-Refreshrate).
 
 ## Bewusst noch nicht umgesetzt
 
@@ -58,4 +48,4 @@ mehr für Erfolg.
 
 ## Offene Scope-Frage
 
-Reicht "Direktnachricht an eine feste, vorkonfigurierte Leitstelle" als Zielbild, oder soll das Projekt breiter werden (mehrere Leitstellen, öffentlicher Broadcast *und* Bestätigung parallel, echte Mesh-Routing-Teilnahme)? Das ist eine strategische Entscheidung, keine rein technische — siehe die Diskussion in [Issue #36](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/36).
+Reicht "Direktnachricht an eine feste, vorkonfigurierte Leitstelle" als Zielbild, oder soll das Projekt breiter werden (mehrere Leitstellen, öffentlicher Broadcast *und* Bestätigung parallel, echte Mesh-Routing-Teilnahme)? Das ist eine strategische Entscheidung, keine rein technische — siehe die Diskussion in [Issue #36](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/36).
