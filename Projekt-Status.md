@@ -37,7 +37,7 @@ Stand: 2026-09-18. Diese Seite fasst zusammen, wo das Projekt gerade steht — n
 | Zustandsmodell der Säule (State Machine) | 📋 Nur auf dem XIAO-Board in Ansätzen vorhanden (LGE/NOR/WTG/SAB/SAUS-Codes); SenseCAP hat dieses Konzept noch nicht — [#10](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/10) |
 | Lageeröffnung per authentifiziertem Mesh-Broadcast | 📋 Geplant — [#11](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/11) |
 | Automatische Aktivierung bei Stromausfall + Leitstellen-Bestätigung | 📋 Geplant — [#12](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/12) |
-| Heartbeat/Status-Telemetrie an Leitstelle | 📋 Geplant — [#13](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/13) |
+| Heartbeat/Status-Telemetrie an Leitstelle | ✅ Minimal auf SenseCAP umgesetzt (periodischer Status-Broadcast, ehrlich ohne Akku-/Sabotage-Werte) — [#13](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/13) |
 | Lokales Ereignis-Log, Remote-Diagnose-Telemetrie | 📋 Geplant — [#33](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/33), [#32](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/32) |
 
 ## Sicherheit
@@ -45,8 +45,8 @@ Stand: 2026-09-18. Diese Seite fasst zusammen, wo das Projekt gerade steht — n
 | Thema | Status |
 |---|---|
 | Kanal-PSK-Pflicht (privater Kanal statt Default) | Auf SenseCAP umgesetzt, auf XIAO offen — [#2](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/2) |
-| Absender-Allowlist für Lagemeldungen | 📋 Geplant, aktuell nimmt jeder Absender auf dem passenden Kanal an — [#1](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/1) |
-| Ratenbegrenzung gegen Storage-Flood | 📋 Geplant — [#3](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/3) |
+| Absender-Allowlist für Lagemeldungen | ✅ Umgesetzt, beide Boards (`src/common/mesh_security.h`) — sicherer Default: leere Allowlist verwirft alles — [#1](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/1) |
+| Ratenbegrenzung gegen Storage-Flood | ⚠️ Teilweise: Ratenlimit pro Absender umgesetzt, SPIFFS-Speicherauslastungs-Überwachung noch offen — [#3](https://github.com/Pixeldieb/ESP32-S3-Meshtastic-Interface/issues/3) |
 
 ## Was als Nächstes am wichtigsten ist
 
