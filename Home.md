@@ -1,36 +1,55 @@
 # kayna-funkt Notmeldeterminal — Wiki
 
-Meshtastic-basiertes Notmeldeterminal für abgesetzte Standorte ohne Mobilfunk-/
-Internetanbindung, Teil des Notmeldestellen-Projekts **kayna-funkt**. Zwei
-unterstützte Boards, zwei unterschiedliche Meshtastic-Anbindungen. Diese Wiki ist
-reines Einstiegspunkt/Dashboard — die technische Tiefe (Pin-Belegungen,
-Bring-up-Fehlersuche, Quellenangaben) lebt in den READMEs im Repo selbst. Jede Seite
-hier behandelt genau ein Themenfeld.
+Willkommen! Diese Seiten erklären das kayna-funkt Notmeldeterminal für alle,
+die nicht selbst programmieren. Jede Seite behandelt ein Thema, in einfachen
+Sätzen.
 
-*(Repo/Projekt hieß bis 2026-09-19 "ESP32-S3 Interface for Meshtastic" — der alte
-Name beschrieb nur noch den zweiten, mittlerweile nicht mehr priorisierten Weg.)*
+## Worum geht es?
 
-## Seiten — je eine pro Themenfeld
+Das Notmeldeterminal ist ein Gerät für Orte ohne Handynetz und ohne Internet.
+Man wählt am Bildschirm eine Notfall-Art aus (zum Beispiel Feuerwehr, Polizei
+oder Krankenwagen), bestätigt, und das Gerät schickt die Meldung per Funk an
+eine Leitstelle. Der Funk läuft über **Meshtastic**, ein System, das Nachrichten
+von Gerät zu Gerät weiterreicht — ganz ohne Mobilfunkmast oder WLAN.
 
-- **[Meshtastic-Überblick](Meshtastic-Ueberblick)** — Anbindungsstatus beider Boards im Vergleich.
-- **[SenseCAP Meshtastic-Integration](SenseCAP-Meshtastic)** — Detailstatus der Meshtastic-Protokoll-Implementierung auf dem SenseCAP Indicator (der aufwendigste, am weitesten fortgeschrittene Teil des Projekts).
-- **[SenseCAP Einstellungen/Onboarding](SenseCAP-Einstellungen)** — die PIN-geschützte Einstellungen-Seite (Testmodus, Leitstelle, Ort).
-- **[Hardware-Bring-up](Hardware-Bringup)** — Display/Touch/Funk-Bring-up-Status, Feldtauglichkeit (Stromversorgung, Gehäuse, Schutz), Speicher-Backend.
-- **[UI-Bedienkonzept](UI-Bedienkonzept)** — Touchscreen-Menü, Barrierefreiheit, Piktogramme, Sprache.
-- **[Zustandsmodell & Betrieb](Zustandsmodell-Betrieb)** — Zustandsmodell der Säule, Heartbeat, Ereignis-Log, Remote-Diagnose.
-- **[Sicherheit](Sicherheit)** — Kanalverschlüsselung, Absender-Allowlist, Ratenbegrenzung, echte Zustellbestätigung.
-- **[Roadmap](Roadmap)** — was als Nächstes am wichtigsten ist.
+Das Projekt gehört zum größeren Notmeldestellen-Vorhaben **kayna-funkt**.
 
-## Die zwei Boards
+## Zwei Geräte, ein gemeinsamer Kern
 
-| Board | Rolle | Meshtastic-Anbindung | Status |
-|---|---|---|---|
-| **Seeed XIAO ESP32-S3** | Serieller Prototyp: UART-verbunden mit einer echten Meshtastic-Node (XIAO nRF52) | Externe Node über UART, `Meshtastic-arduino`-Bibliothek | Grundfunktion läuft, Handshake im Feldtest nicht immer stabil ([Issue #35](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/35)), Weiterentwicklung bewusst zurückgestellt |
-| **Seeed SenseCAP Indicator (D1L)** | Eigenständiges Touchscreen-Terminal (Display/Touch/DB/Meshtastic auf einem Board) | Eingebauter SX1262, eigene Meshtastic-Protokoll-Implementierung (kein externer Node nötig) | Display/Touch/Menü/DB stabil; Meshtastic-Protokoll echt implementiert und gegen ein reales Gerät verifiziert (Broadcast + Direktnachricht mit echtem Anwendungs-ACK). Aktueller Entwicklungsfokus des Projekts. |
+Es gibt zwei Geräte-Varianten. Beide teilen sich dieselbe Grundlogik
+(Meldungen speichern, Absender prüfen, echte Bestätigung abwarten) — nur wie
+sie funken und wie sie bedient werden, unterscheidet sich.
 
-## Quick Links
+**SenseCAP Indicator** — das aktuelle Hauptgerät. Ein Tablet-ähnliches Gerät
+mit Touchscreen und eingebautem Funkmodul. Alles (Bildschirm, Bedienung,
+Speicher, Funk) steckt in einem Gehäuse. Daran wird gerade weitergearbeitet.
+
+**XIAO-Prototyp** — der ursprüngliche Testaufbau, mit dem alles anfing. Zwei
+kleine Platinen auf einem Steckbrett, über ein Kabel verbunden: eine führt die
+Software aus, die andere ist ein gewöhnliches Meshtastic-Funkgerät. Funktioniert
+grundsätzlich, ist aber nicht so zuverlässig wie das SenseCAP-Gerät und wird
+deshalb gerade nicht weiterentwickelt. Er bleibt als Referenz bestehen, und
+weil sich später vielleicht noch andere Geräte anschließen lassen sollen —
+das Projekt ist bewusst so gebaut, dass die Grundlogik nicht an ein bestimmtes
+Gerät gebunden ist.
+
+## Die Themenseiten
+
+- **[Meshtastic im Überblick](Meshtastic-Ueberblick)** — was Meshtastic ist und wie gut es auf beiden Geräten funktioniert.
+- **[SenseCAP: Wie eine Meldung ankommt](SenseCAP-Meshtastic)** — was genau passiert, wenn eine Notfallmeldung losgeschickt wird.
+- **[Einstellungen am SenseCAP-Gerät](SenseCAP-Einstellungen)** — was man auf der Einstellungen-Seite ändern kann.
+- **[Hardware und Technik am Gerät](Hardware-Bringup)** — was am Gerät selbst schon funktioniert und was noch fehlt.
+- **[Bedienung am Bildschirm](UI-Bedienkonzept)** — wie das Menü aufgebaut ist.
+- **[Zustände und Betrieb](Zustandsmodell-Betrieb)** — Betriebszustände, Lebenszeichen, Protokoll.
+- **[Sicherheit](Sicherheit)** — wie verhindert wird, dass Fremde Meldungen fälschen.
+- **[Einen Meshtastic-Testknoten einrichten](Meshtastic-Testknoten-einrichten)** — Anleitung, um ein gewöhnliches Meshtastic-Gerät als Gegenstelle zum Testen aufzusetzen.
+- **[Was als Nächstes kommt](Roadmap)** — der Plan für die nächsten Schritte.
+
+## Wo finde ich noch mehr?
+
+Für technische Details (Quellcode, genaue Bauteile, Fehlersuche) gibt es die
+README-Dateien direkt im Repository:
 
 - [Haupt-README](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/main/README.md)
-- [SenseCAP Board-README](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/feature/sensecap-indicator/src/sensecap/README.md) (Branch `feature/sensecap-indicator`, noch nicht in `main` gemerged)
-- [Alle offenen Issues](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues)
-- [Issue #36 — SenseCAP Meshtastic-Anbindung](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/36) (der zentrale Tracking-Issue für die SenseCAP-Arbeit)
+- [SenseCAP-Gerät im Detail](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/feature/sensecap-indicator/src/sensecap/README.md)
+- [Alle offenen Aufgaben (Issues)](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues)

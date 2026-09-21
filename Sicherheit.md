@@ -1,15 +1,36 @@
 # Sicherheit
 
-Stand: 2026-09-19. Status der Sicherheitsanforderungen: Kanalverschlüsselung,
-Absenderprüfung, und echte Zustellbestätigung (letztere ist eine Meshtastic-
-Protokollfrage, siehe [SenseCAP-Meshtastic](SenseCAP-Meshtastic) für den Hintergrund).
+Diese Seite erklärt, wie verhindert wird, dass Fremde über Funk falsche
+Meldungen einschleusen oder das Gerät stören können.
 
-| Thema | Status |
-|---|---|
-| Kanal-PSK-Pflicht (privater Kanal statt Default) | Auf SenseCAP umgesetzt, auf XIAO offen — [#2](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/2) |
-| Absender-Allowlist für Lagemeldungen | ✅ Umgesetzt, beide Boards (`src/common/mesh_security.h`) — sicherer Default: leere Allowlist verwirft alles — [#1](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/1) |
-| Ratenbegrenzung gegen Storage-Flood | ⚠️ Teilweise: Ratenlimit pro Absender umgesetzt, SPIFFS-Speicherauslastungs-Überwachung noch offen — [#3](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/3) |
-| Echte Zustellbestätigung statt Transport-ACK | ✅ Kritischer Fund + Fix vom 2026-09-18: ein Transport-ACK bestätigt nur, dass ein Paket ankam, nicht dass die Leitstelle es akzeptiert hat — ein fremder Node im Mesh konnte dadurch fälschlich als Erfolg durchgehen. Jetzt ein echtes Anwendungs-ACK, das erst nach Sicherheitsprüfung + Speicherung gesendet wird. Details: [SenseCAP-Meshtastic](SenseCAP-Meshtastic). |
+## Nur bekannte Absender werden akzeptiert
 
-Verwandt: [Zustandsmodell-Betrieb](Zustandsmodell-Betrieb) (Ereignis-Log protokolliert
-u.a. Sicherheits-Ablehnungen).
+Jede eingehende Meldung wird gegen eine Liste erlaubter Absender geprüft.
+Diese Liste ist standardmäßig leer — das heißt, ohne ausdrückliche Freigabe
+wird gar nichts angenommen. Erst wer auf diese Liste gesetzt wird, kann
+Meldungen einschleusen oder Zustände ändern.
+
+## Ein privater Funkkanal
+
+Notfallmeldungen laufen beim SenseCAP-Gerät über einen eigenen, privaten
+Funkkanal mit einem eigenen Schlüssel, nicht über den öffentlichen
+Standardkanal, den jedes Meshtastic-Gerät automatisch versteht. Beim
+älteren XIAO-Prototyp ist das noch nicht umgesetzt.
+
+## Begrenzung gegen Überflutung
+
+Ein einzelner Absender kann nicht beliebig viele Meldungen in kurzer Zeit
+schicken und so den Speicher des Geräts volllaufen lassen — es gibt ein
+Limit pro Absender. Eine Überwachung, wie voll der Speicher insgesamt schon
+ist, gibt es noch nicht.
+
+## Eine echte Bestätigung, keine leere Behauptung
+
+Ein Gerät könnte fälschlich melden "Meldung angekommen", obwohl nur irgendein
+Paket irgendwo im Funknetz angekommen ist — nicht zwingend bei der richtigen
+Leitstelle. Das SenseCAP-Gerät zeigt "Erfolg" deshalb erst, wenn die
+Leitstelle die Meldung tatsächlich geprüft und gespeichert hat und das aktiv
+zurückmeldet. Dieser Unterschied wurde in einem konkreten Testlauf gefunden:
+Ohne diese Prüfung hätte unter bestimmten Umständen auch ein fremdes Gerät im
+selben Funknetz wie eine echte Bestätigung ausgesehen. Mehr zum technischen
+Ablauf einer Meldung auf der Seite [SenseCAP: Wie eine Meldung ankommt](SenseCAP-Meshtastic).

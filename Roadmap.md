@@ -1,10 +1,36 @@
-# Roadmap — was als Nächstes am wichtigsten ist
+# Was als Nächstes kommt
 
-Stand: 2026-09-21.
+Eine einfache Übersicht der wichtigsten offenen Punkte, ohne feste Reihenfolge
+der Dringlichkeit.
 
-1. **XIAO-Handshake stabilisieren** ([#35](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/35)) — blockiert die eigentliche MVP-Feldtest-Verifikation. Bewusst zurückgestellt: Entscheidung vom 2026-09-18, die Weiterentwicklung vorerst auf SenseCAP zu konzentrieren, da es seine eigene vollständige Meshtastic-Implementierung hat und die XIAO-Companion-Node nicht braucht (siehe [Meshtastic-Ueberblick](Meshtastic-Ueberblick)).
-2. **Scope-Entscheidung für SenseCAP-Meshtastic**: reicht die aktuelle Direktnachricht-an-eine-Leitstelle-Lösung fürs Erste, oder soll breiter (mehrere Leitstellen, echte Meshtastic-Routing-Kompatibilität) ausgebaut werden? Siehe [SenseCAP-Meshtastic](SenseCAP-Meshtastic) für den Hintergrund.
-3. **Echte Leitstellen-Software**: der aktuelle Testaufbau nutzt einen kleinen Python-Simulator (nicht Teil der Firmware) als Gegenstelle für das neue Anwendungs-ACK (siehe [Sicherheit](Sicherheit)) — für echten Betrieb braucht es eine richtige Gegenstelle, die dieses Format spricht.
-4. **Restliches Onboarding**: Betreiber/Kontakt-Daten (`stationId`, `operatorName`, `localContact`) sind noch hartkodiert, ebenso der Einstellungen-PIN (Platzhalter `1234`) — Leitstelle und Ort sind seit 2026-09-18 per Touchscreen setzbar, siehe [SenseCAP-Einstellungen](SenseCAP-Einstellungen).
-5. **Speicher-Backend**: ✅ Micro-SD-**Spiegel** (nicht Ersatz) seit 2026-09-21 live verifiziert — SPIFFS/SQLite bleibt führend, die SD-Karte hängt am RP2040-Co-Prozessor und bekommt jede Lagemeldung/jedes Ereignis zusätzlich geschrieben, siehe [Hardware-Bringup](Hardware-Bringup). Offen bleibt: eine volle Migration weg von SPIFFS (falls der SQLite-Bug dort doch mal zum Problem wird) wäre eine bidirektionale Bridge über den RP2040 — deutlich mehr Aufwand, aktuell nicht nötig.
-6. **Sprachumschaltung (i18n)**: Knopf existiert, zeigt ehrlich "noch nicht umgesetzt" — eigenes größeres Vorhaben, siehe [UI-Bedienkonzept](UI-Bedienkonzept).
+**Testgegenstelle statt eigener Leitstellen-Software.** Für echte Tests wird
+keine eigens programmierte Software gebraucht — ein ganz normales
+Meshtastic-Gerät reicht als Gegenstelle aus. Eine Anleitung dafür gibt es auf
+der Seite [Einen Meshtastic-Testknoten einrichten](Meshtastic-Testknoten-einrichten).
+Für den echten Dauerbetrieb wird eine Leitstelle aber irgendwann eine feste,
+dauerhafte Software brauchen, die dasselbe Nachrichtenformat spricht.
+
+**Wie weit soll das Projekt wachsen?** Reicht es fürs Erste, wenn eine feste
+Leitstelle direkt angesprochen wird, oder soll es später mehrere Leitstellen
+und mehr Mesh-Funktionen unterstützen? Diese Entscheidung ist noch offen, siehe
+[SenseCAP: Wie eine Meldung ankommt](SenseCAP-Meshtastic).
+
+**Restliches Onboarding.** Stationsname und Kontaktdaten sind noch fest
+einprogrammiert, ebenso der Einstellungen-Zugangscode. Leitstelle, Ort und
+Uhrzeit lassen sich dagegen schon direkt am Bildschirm einstellen, siehe
+[Einstellungen am SenseCAP-Gerät](SenseCAP-Einstellungen).
+
+**Eine eigene Präzisionsuhr.** Die Uhrzeit lässt sich zwar inzwischen von Hand
+stellen, läuft aber ohne eigenen Uhrenbaustein mit der Zeit auseinander. Für
+den jetzigen Testaufbau bewusst zurückgestellt (dafür müsste eine kleine
+Zusatzplatine angeschlossen werden) — für ein späteres reguläres Gerät ist ein
+solcher Baustein aber vorgesehen. Details auf der Seite
+[Hardware und Technik am Gerät](Hardware-Bringup).
+
+**Sprachumschaltung.** Der Knopf im Menü existiert schon, zeigt aber ehrlich
+"noch nicht umgesetzt" — eine echte Übersetzung ist ein eigenes, größeres
+Vorhaben. Siehe [Bedienung am Bildschirm](UI-Bedienkonzept).
+
+**Der ältere XIAO-Testaufbau.** Bewusst zurückgestellt, weil das SenseCAP-Gerät
+sein Funkmodul gleich eingebaut hat und diesen zweiten Aufbau nicht braucht.
+Bleibt als Referenz bestehen. Siehe [Meshtastic im Überblick](Meshtastic-Ueberblick).

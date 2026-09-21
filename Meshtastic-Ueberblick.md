@@ -1,14 +1,40 @@
-# Meshtastic-Anbindung — Überblick beider Boards
+# Meshtastic im Überblick
 
-Stand: 2026-09-19. Vergleichender Status der Meshtastic-Anbindung über beide
-unterstützten Boards hinweg. Für die technische Tiefe der SenseCAP-Implementierung
-siehe [SenseCAP-Meshtastic](SenseCAP-Meshtastic).
+## Was ist Meshtastic?
 
-| Board/Weg | Status |
-|---|---|
-| **SenseCAP Indicator, eingebautes SX1262** | ✅ Läuft. Echtes Meshtastic-Protokoll (Paketheader, AES-CTR, Protobuf, Kanal-Hash) — nicht nur rohes LoRa. Gegen ein reales Meshtastic-Gerät verifiziert: Broadcast bidirektional, Direktnachricht mit echtem **Anwendungs-ACK** (nicht nur Transport-ACK — ein kritischer Fund vom 2026-09-18, siehe [SenseCAP-Meshtastic](SenseCAP-Meshtastic)), NodeInfo-Austausch. |
-| **XIAO ESP32-S3, externe Node über UART** | ⚠️ Grundfunktion vorhanden, aber Handshake im Feldtest nicht zuverlässig ([Issue #35](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/35)) — vermutlich zusätzlich eine wacklige Breadboard-Verkabelung. Bewusst zurückgestellt (Entscheidung 2026-09-18): Weiterentwicklung konzentriert sich vorerst auf SenseCAP, das seine eigene vollständige Meshtastic-Implementierung hat und die XIAO-Companion-Node nicht braucht. |
-| **Privater Kanal / PSK-Pflicht** | Auf dem SenseCAP-Board bereits umgesetzt (eigener Kanal "kayna-funkt", kurzer Preset-Schlüssel). Für den XIAO-Weg noch offen als eigenständige Anforderung, siehe [Issue #2](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/2) — die SenseCAP-Implementierung kann dafür als Referenz dienen. |
+Meshtastic ist ein Funksystem für kleine Textnachrichten, das ganz ohne
+Mobilfunknetz und ohne Internet funktioniert. Jedes Gerät kann Nachrichten von
+einem anderen Gerät weiterreichen, wie eine Kette. So kommt eine Nachricht auch
+über größere Strecken an, ohne dass ein Mobilfunkmast in der Nähe sein muss.
+Genau das braucht ein Notmeldeterminal an einem abgelegenen Ort.
 
-Siehe auch: [Sicherheit](Sicherheit) (Allowlist/Ratenbegrenzung für eingehende
-Meldungen), [Roadmap](Roadmap) (Scope-Entscheidung zur Zukunft dieser Anbindung).
+Unser Terminal spricht die echte Meshtastic-Sprache: Es baut seine Funkpakete
+genauso auf wie ein offizielles Meshtastic-Gerät, verschlüsselt sie genauso,
+und kann deshalb mit echten Meshtastic-Geräten und -Apps zusammenarbeiten.
+
+## Wie gut funktioniert das auf unseren zwei Geräten?
+
+**SenseCAP Indicator** (das aktuelle Hauptgerät): Funkt zuverlässig. Wurde
+gegen ein echtes Meshtastic-Gerät getestet — Nachrichten gehen in beide
+Richtungen, und wenn eine Notfallmeldung an eine Leitstelle geschickt wird,
+bekommt das Gerät eine echte Bestätigung zurück (mehr dazu auf der Seite
+[SenseCAP: Wie eine Meldung ankommt](SenseCAP-Meshtastic)).
+
+**XIAO-Prototyp** (der ursprüngliche Testaufbau): Funkt grundsätzlich auch,
+aber der Verbindungsaufbau zwischen den beiden Platinen klappt im Test nicht
+immer zuverlässig. Vermutlich spielt dabei auch die lose Verkabelung auf dem
+Steckbrett eine Rolle. Deshalb wird an diesem Weg gerade nicht weitergearbeitet
+— die Arbeit konzentriert sich auf das SenseCAP-Gerät, weil es sein Funkmodul
+gleich eingebaut hat und kein zweites Gerät braucht.
+
+## Ein eigener, geschützter Kanal
+
+Meshtastic-Geräte reden auf "Kanälen" miteinander, ähnlich wie Radiosender.
+Ohne eigene Einstellung landen alle Geräte auf dem öffentlichen Standardkanal,
+den jedes Meshtastic-Gerät automatisch versteht — praktisch für die erste
+Kontaktaufnahme, aber jeder in Funkreichweite kann mitlesen.
+
+Das SenseCAP-Gerät nutzt für Notfallmeldungen zusätzlich einen eigenen, privaten
+Kanal namens "kayna-funkt" mit einem eigenen Schlüssel. Der XIAO-Prototyp hat
+das noch nicht — das ist auf der Seite [Sicherheit](Sicherheit) als offener
+Punkt vermerkt.

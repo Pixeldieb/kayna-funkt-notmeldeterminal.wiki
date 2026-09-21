@@ -1,49 +1,54 @@
-# SenseCAP Indicator — Einstellungen / Onboarding
+# Einstellungen am SenseCAP-Gerät
 
-Stand: 2026-09-18. Neue PIN-geschützte Einstellungen-Seite, entstanden aus einem
-strukturierten Testprotokoll-Durchgang durch die komplette UI. Technische Details in
-[`src/sensecap/README.md`](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/feature/sensecap-indicator/src/sensecap/README.md).
+Im Hauptmenü gibt es unten zwei Knöpfe: Sprache und Einstellungen.
 
-## Was jetzt geht
+## Sprache
 
-- **Zwei neue Knöpfe im Hauptmenü** (unten): ein Sprache-Knopf und ein
-  Einstellungen-Knopf (Zahnrad-Symbol).
-- **Sprache**: zeigt ehrlich "noch nicht umgesetzt" — die Oberfläche ist bisher nur
-  auf Deutsch, eine echte Übersetzung jedes UI-Strings ist ein eigenes, größeres
-  Vorhaben, keine schnelle Ergänzung.
-- **Einstellungen** ist PIN-geschützt (numerische Tastatur, aktuell Platzhalter-Code
-  `1234` — siehe `station_config.h`, ein Kandidat für echte Betreiber-Konfiguration
-  statt Hardcoding). Dahinter:
-  - **Testmodus-Umschalter**: erzwingt ONLINE/OFFLINE in der Statusleiste zu
-    Testzwecken (dieselbe Funktion, die vorher nur per Serial-Kommando
-    `testconnect on|off` ging).
-  - **Leitstelle (Node-ID)**: Freitextfeld, ersetzt/ergänzt das
-    Serial-Kommando `dispatch set <hex-node-id>`. Persistent in NVS.
-  - **Ort**: Freitextfeld für die manuelle Ortsangabe, die in der
-    Notmeldungs-Erfolgsanzeige erscheint (Vorgangsnummer, Zeitstempel, Ort). Dieses
-    Board hat kein GPS, daher nur manuell — automatische Positionsbestimmung ist
-    nicht umgesetzt und auch nicht geplant, solange keine GPS-Hardware verbaut ist.
-  - Beide Textfelder benutzen ein Popup-Tastatur-Overlay mit einer Live-Vorschauzeile
-    direkt darüber, damit man beim Tippen sieht was man geschrieben hat.
+Zeigt ehrlich "noch nicht umgesetzt". Die Bedienoberfläche ist bisher nur auf
+Deutsch verfügbar. Jeden Text im Menü zu übersetzen ist ein eigenes, größeres
+Vorhaben und keine schnelle Ergänzung.
 
-## Bewusst noch nicht umgesetzt
+## Einstellungen (mit Code geschützt)
 
-- **Echte PIN-Verwaltung**: der Code ist ein hartkodierter Platzhalter, keine
-  Möglichkeit, ihn über die UI zu ändern.
-- **Betreiber/Kontakt-Daten** (`stationId`, `operatorName`, `localContact`) bleiben
-  hartkodiert in `station_config.cpp` — nur Leitstelle und Ort sind bisher über die
-  UI erreichbar.
-- **Kein Dropdown mit "zertifizierten" Leitstellen** — es gibt noch keine echte Liste
-  verifizierter Leitstellen, daher nur ein Freitextfeld für die Node-ID.
-- **Keine automatische Ortsbestimmung** — dieses Board hat keine GPS-Hardware.
+Der Einstellungen-Knopf verlangt zuerst einen Zahlencode. Das verhindert, dass
+jeder, der am Gerät vorbeikommt, versehentlich etwas verstellt. Der Code ist
+aktuell noch ein fest einprogrammierter Platzhalter — eine Möglichkeit, ihn
+selbst zu ändern, gibt es noch nicht.
 
-## Warum jetzt
+Nach richtigem Code öffnet sich eine Seite mit folgenden Punkten:
 
-Das Testprotokoll (User ging strukturiert Bereich A "Display/Touch/Navigation" durch)
-brachte zwei Wünsche direkt an der Wurzel: "Hauptmenü darf noch 2 weitere Knöpfe unten
-anzeigen: Flaggensymbol (Spracheinstellungen) und Einstellungen, welche Code geschützt
-sind." Im weiteren Verlauf kamen die konkreten Einstellungs-Inhalte (Testmodus, Ort,
-Leitstelle) aus separaten Fix-Plan-Punkten (A5/D4/D5/B3) dazu, die alle denselben
-neuen Screen sinnvoll zusammenfassen.
+**Testmodus umschalten** — Zwingt die Anzeige oben (ONLINE/OFFLINE) zu
+Testzwecken auf einen bestimmten Wert. Nur zum Ausprobieren gedacht.
 
-Siehe auch: [UI-Bedienkonzept](UI-Bedienkonzept), [Roadmap](Roadmap), [SenseCAP-Meshtastic](SenseCAP-Meshtastic).
+**Leitstelle (Node-ID)** — Die Funkadresse der Leitstelle, an die
+Notfallmeldungen geschickt werden. Freier Text, da es noch keine Liste
+"geprüfter" Leitstellen gibt. Bleibt gespeichert, auch nach einem Neustart.
+
+**Ort** — Ein frei eingegebener Standort-Text, der später auf dem
+Erfolgsbildschirm einer Meldung erscheint. Das Gerät hat kein GPS eingebaut,
+deshalb muss der Ort von Hand eingetragen werden.
+
+**Uhrzeit** — Neu seit dem 21.09.2026. Das Gerät hat keinen batteriegepufferten
+Uhrenbaustein und kein Internet, kann sich seine Uhrzeit also nirgendwo
+automatisch holen. Ohne dieses Feld gab es keine Möglichkeit, die Uhr im
+Feldeinsatz zu korrigieren — nur über ein Kabel am Laptop. Das Feld zeigt beim
+Öffnen die aktuelle, vom Gerät angenommene Uhrzeit; sie kann direkt überschrieben
+werden. Wichtig zu wissen: Auch nach dem Stellen läuft die interne Uhr mit der
+Zeit langsam auseinander (typisch einige Sekunden pro Tag), weil sie nur den
+normalen Bauteil-Takt nutzt, keinen eigenen Präzisions-Uhrenbaustein. Nach
+längerer Zeit ohne Nachstellen kann die Uhrzeit deshalb spürbar falsch werden
+— am besten von Zeit zu Zeit hier kurz nachstellen. Eine dauerhafte Lösung
+(ein kleiner Zusatzbaustein für eine echte Präzisionsuhr) ist angedacht, aber
+für den jetzigen Testaufbau bewusst zurückgestellt.
+
+Alle Textfelder benutzen dieselbe Tastatur, die beim Antippen eines Feldes
+erscheint, mit einer kleinen Vorschauzeile darüber, damit man sieht, was man
+gerade tippt. Ein Knopf "Speichern" übernimmt alle Felder auf einmal.
+
+## Was noch fehlt
+
+- Der Zugangscode lässt sich noch nicht über das Menü selbst ändern.
+- Name und Kontaktdaten der Station sind noch fest einprogrammiert, nicht über
+  das Menü einstellbar.
+- Es gibt noch keine Liste "geprüfter" Leitstellen zum Auswählen.
+- Es gibt keine automatische Standorterkennung, weil das Gerät kein GPS hat.

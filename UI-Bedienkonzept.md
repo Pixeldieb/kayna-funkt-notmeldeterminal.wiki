@@ -1,18 +1,40 @@
-# UI / Bedienkonzept
+# Bedienung am Bildschirm
 
-Stand: 2026-09-19. Status des Touchscreen-Bedienkonzepts und der allgemeinen,
-hardware-neutralen UI-Anforderungen. Für die neue Einstellungen-Seite im Speziellen
-siehe [SenseCAP-Einstellungen](SenseCAP-Einstellungen).
+## Das Hauptmenü
 
-| Thema | Status |
-|---|---|
-| SenseCAP Touchscreen-Menü (Notfall-Flow, Historie, Statusleiste) | ✅ Läuft, inkl. kreisrunder Halte-Bestätigung, 2-Stationen-Sende-Anzeige, Notmeldungshistorie mit Vorgangsnummer + echtem Zeitstempel, unterschiedliche Hintergrundfarben je Bereich (Testprotokoll-Fixrunde 2026-09-18). |
-| Einstellungen/Onboarding-UI (PIN-geschützt: Testmodus, Leitstelle, Ort) | ✅ Neu seit 2026-09-18 — siehe [SenseCAP-Einstellungen](SenseCAP-Einstellungen). Betreiber/Kontakt-Daten weiterhin hartkodiert. |
-| Lageinformationen / Systeminfo Krisenstab | ✅ Lageinformationen zeigt nur noch echte empfangene Meldungen; Krisenstab zeigt ehrlich "noch nicht angebunden" statt Platzhalter-Daten (es gibt noch keine echte Krisenstab-Anbindung). |
-| Physisches 6-Tasten-/Touch-Bedienkonzept (allgemein, hardware-neutral) | 📋 Grundkonzept in `ui/ui.yaml`/`ui/README.md` beschrieben, SenseCAP ist die erste konkrete Umsetzung. Siehe [#14](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/14). |
-| Piktogramm-/Symbolsprache statt Text | 📋 Geplant — [#16](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/16) |
-| Low-Power-Display für Status/Menüführung | 📋 Geplant — [#17](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/17) |
-| Standby-Screen, Alarm-Blinken, Batterie/Solar/Netz-Symbol | 📋 Bewusst zurückgestellt, keine Sensorik vorhanden (siehe [Hardware-Bringup](Hardware-Bringup) und SenseCAP-README Abschnitt "Bekannte Platzhalter") |
-| Sprachumschaltung (i18n) | ⚠️ Knopf im Hauptmenü vorhanden, zeigt ehrlich "noch nicht umgesetzt" — echte Übersetzung jedes UI-Strings ist ein eigenes, größeres Vorhaben. |
-| Barrierefreiheit Phase 1 (Piktogramme, große Tasten, Einbauhöhe) / Phase 2 (Audio, Braille) | 📋 Geplant — [#30](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/30), [#31](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/31) |
-| Klassifikations-Taxonomie für Lagemeldungen | 📋 Geplant — [#15](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/15) |
+Am Bildschirm wählt man zuerst eine Kategorie (Feuerwehr, Polizei,
+Krankenwagen oder Info), dann eine genauere Notfall-Art. Ausgelöst wird eine
+Meldung erst, wenn man eine Bestätigung eine kurze Zeit lang festhält — ein
+einzelnes versehentliches Antippen reicht nicht, um eine Meldung abzuschicken.
+Danach zeigt der Bildschirm den Sendevorgang, und am Ende Erfolg oder
+Fehlschlag mit Vorgangsnummer, Uhrzeit und Ort.
+
+Unter "Info" lassen sich eingegangene Lagemeldungen ansehen. Eine geplante
+Anzeige für den Krisenstab gibt es auch, sie zeigt aber ehrlich "noch nicht
+angebunden", weil es dafür noch keine echte Verbindung gibt — lieber das, als
+erfundene Beispieldaten zu zeigen.
+
+## Einstellungen und Sprache
+
+Zwei weitere Knöpfe im Hauptmenü: Sprache und Einstellungen. Details dazu
+stehen auf der Seite [Einstellungen am SenseCAP-Gerät](SenseCAP-Einstellungen).
+Der Sprache-Knopf zeigt aktuell ehrlich, dass es noch keine andere Sprache als
+Deutsch gibt.
+
+## Was noch geplant ist
+
+- **Bild- statt Textsprache**: Symbole statt Wörter, damit die Bedienung auch
+  ohne Deutschkenntnisse oder unter Stress schneller verständlich ist.
+- **Barrierefreiheit**: größere Tasten, eine durchdachte Einbauhöhe, und später
+  auch Sprachausgabe und Blindenschrift-Beschriftung.
+- **Ein Standby-Bildschirm** mit Blinksignal im Notfall und einer Anzeige für
+  Akku/Solar/Netzstatus — dafür fehlt aber noch die passende Sensorik am
+  Gerät (siehe [Hardware und Technik](Hardware-Bringup)), deshalb gibt es hier
+  bewusst noch keine Anzeige, statt erfundener Werte.
+- **Eine Ordnung für Meldungsarten** (Kategorien-System für Lagemeldungen), die
+  über die bisherigen vier Grundkategorien hinausgeht.
+
+Das grundsätzliche Bedienkonzept (welche Taste macht was, wie ist ein Bildschirm
+aufgebaut) ist unabhängig von der genauen Hardware beschrieben und liegt im
+Repository unter `ui/ui.yaml` und `ui/README.md` — das SenseCAP-Gerät ist die
+erste Umsetzung davon.

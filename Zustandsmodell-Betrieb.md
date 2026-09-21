@@ -1,13 +1,31 @@
-# Zustandsmodell & Betrieb
+# Zustände und Betrieb
 
-Stand: 2026-09-19. Status des Zustandsmodells der Säule (Standby/Aktiv/Sabotage/...)
-und der Betriebs-/Diagnose-Funktionen (Heartbeat, Ereignis-Log, Remote-Diagnose).
+## Lebenszeichen an die Leitstelle
 
-| Thema | Status |
-|---|---|
-| Zustandsmodell der Säule (State Machine) | 📋 Nur auf dem XIAO-Board in Ansätzen vorhanden (LGE/NOR/WTG/SAB/SAUS-Codes); SenseCAP hat dieses Konzept noch nicht — [#10](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/10) |
-| Lageeröffnung per authentifiziertem Mesh-Broadcast | 📋 Geplant — [#11](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/11) |
-| Automatische Aktivierung bei Stromausfall + Leitstellen-Bestätigung | 📋 Geplant — [#12](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/12) |
-| Heartbeat/Status-Telemetrie an Leitstelle | ✅ Auf SenseCAP umgesetzt (periodischer Status-Broadcast alle 15 Min., ehrlich ohne Akku-/Sabotage-Werte — Intervall am 2026-09-18 von 2 auf 15 Min. korrigiert, EU868-Duty-Cycle) — [#13](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/13) |
-| Lokales Ereignis-Log | ✅ Umgesetzt (`events`-Serial-Kommando, SQLite-Tabelle `ereignisse`), seit 2026-09-18 auch mit Kontakt-Log für den Leitstellen-Node (Grundlage für eine künftige Krisenstab-Anzeige, siehe [UI-Bedienkonzept](UI-Bedienkonzept)) — [#33](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/33) |
-| Remote-Diagnose-Telemetrie | 📋 Geplant — [#32](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues/32) |
+Damit eine Leitstelle merkt, wenn ein Gerät ausfällt, meldet sich das
+SenseCAP-Gerät von selbst alle 15 Minuten mit einem kurzen Status-Signal
+("ich lebe noch"). Bleibt dieses Signal aus, weiß die Leitstelle: hier stimmt
+etwas nicht. Ehrlich ohne erfundene Werte zu Akku oder Manipulation, weil dafür
+noch keine Sensorik verbaut ist (siehe [Hardware und Technik](Hardware-Bringup)).
+
+## Protokoll am Gerät
+
+Das Gerät führt intern ein Protokoll wichtiger Ereignisse — zum Beispiel wann
+zuletzt Kontakt mit der Leitstelle bestand. Das ist die Grundlage für eine
+spätere, echte Übersichtsanzeige für den Krisenstab.
+
+## Betriebszustände (nur beim älteren Prototyp)
+
+Der ursprüngliche XIAO-Testaufbau kennt fünf Betriebszustände (zum Beispiel
+Normalbetrieb, Notfallbetrieb, Wartung), die sich per kurzem Textcode über
+Funk umschalten lassen. Das SenseCAP-Gerät hat dieses Konzept noch nicht — ob
+und wie es dort sinnvoll ergänzt wird, ist noch offen.
+
+## Was noch geplant ist
+
+- Eine automatische Erkennung, wenn ein Notfall über eine Funknachricht
+  "eröffnet" wird, statt nur über den Bildschirm am Gerät selbst.
+- Eine automatische Aktivierung bei Stromausfall, mit Rückfrage bei der
+  Leitstelle.
+- Weitergehende Fern-Diagnose, damit sich der Zustand eines Geräts auch aus
+  der Ferne genauer einschätzen lässt.
