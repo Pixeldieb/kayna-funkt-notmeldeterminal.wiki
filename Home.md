@@ -51,5 +51,5 @@ Für technische Details (Quellcode, genaue Bauteile, Fehlersuche) gibt es die
 README-Dateien direkt im Repository:
 
 - [Haupt-README](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/main/README.md)
-- [SenseCAP-Gerät im Detail](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/feature/sensecap-indicator/src/sensecap/README.md)
+- [SenseCAP-Gerät im Detail](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/blob/main/src/sensecap/README.md)
 - [Alle offenen Aufgaben (Issues)](https://github.com/Pixeldieb/kayna-funkt-notmeldeterminal/issues)
