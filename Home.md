@@ -43,6 +43,7 @@ Gerät gebunden ist.
 - **[Zustände und Betrieb](Zustandsmodell-Betrieb)** — Betriebszustände, Lebenszeichen, Protokoll.
 - **[Sicherheit](Sicherheit)** — wie verhindert wird, dass Fremde Meldungen fälschen.
 - **[Einen Meshtastic-Testknoten einrichten](Meshtastic-Testknoten-einrichten)** — Anleitung, um ein gewöhnliches Meshtastic-Gerät als Gegenstelle zum Testen aufzusetzen.
+- **[Testaufbau "Leitstellentest"](Testaufbau-Leitstellentest)** — aktueller Stand des eingerichteten Testgeräts, wie man damit testet, Rückbau-Infos.
 - **[Was als Nächstes kommt](Roadmap)** — der Plan für die nächsten Schritte.
 
 ## Wo finde ich noch mehr?
