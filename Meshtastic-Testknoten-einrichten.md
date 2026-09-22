@@ -67,27 +67,53 @@ jedes Meshtastic-Gerät automatisch versteht — dafür ist keine weitere
 Einstellung nötig. Eine über das Notmeldeterminal ausgelöste Testmeldung
 sollte dann in der Meshtastic-App als eingehende Nachricht erscheinen.
 
-## Schritt 5 (optional): Den privaten Kanal mit einrichten
+## Schritt 5: Den privaten Kanal einrichten
 
 Das SenseCAP-Gerät schickt echte Notfallmeldungen über einen eigenen,
 privaten Kanal namens "kayna-funkt", nicht über den öffentlichen
-Standardkanal (siehe [Sicherheit](Sicherheit)). Um auch diesen Kanal mit dem
-Testgerät mitzulesen, muss auf dem Testgerät ein zusätzlicher Kanal mit
-demselben Namen und demselben Schlüssel angelegt werden. Das geht am
-bequemsten über die Meshtastic-App: dort lässt sich ein Kanal über einen
-QR-Code oder eine Kanal-URL importieren, die man vom bereits eingerichteten
-Gerät exportiert.
+Standardkanal (siehe [Sicherheit](Sicherheit)) — der öffentliche Kanal soll
+frei bleiben und nicht für unseren Testverkehr mitbenutzt werden. Um den
+privaten Kanal auf dem Testgerät einzurichten, muss dort ein zusätzlicher
+Kanal mit **exakt demselben Namen und demselben Schlüssel** angelegt werden
+— der Name fließt nämlich mit in die Kanal-Kennung ein, ein anderer Name
+beim gleichen Schlüssel ergibt aus Sicht der Geräte einen anderen Kanal.
 
-## Was ein solcher Testknoten (noch) nicht automatisch kann
+Das geht am bequemsten über die Meshtastic-App: dort lässt sich ein Kanal
+über einen QR-Code oder eine Kanal-URL importieren, die man vom bereits
+eingerichteten Gerät exportiert (Knopf "QR-Code" bzw. "Teilen" in der App).
+Über die Befehlszeile funktioniert das direkte Eintippen des Namens nicht
+zuverlässig — die Meshtastic-Befehlszeile lehnt Kanalnamen ab 11 Zeichen ab,
+"kayna-funkt" hat genau 11 — der Import über eine Kanal-URL/QR-Code umgeht
+das aber, weil er den Namen nicht einzeln abtippt, sondern als Ganzes
+importiert.
 
-Ein gewöhnliches Meshtastic-Gerät empfängt Nachrichten und zeigt sie an — es
-antwortet aber nicht von selbst mit der speziellen Bestätigung, die eine
-echte Leitstellen-Software später automatisch verschicken würde (siehe
-[SenseCAP: Wie eine Meldung ankommt](SenseCAP-Meshtastic)). Diese Bestätigung
-braucht eine technische Kennnummer aus der eingehenden Funknachricht selbst,
-die in der gewöhnlichen App-Ansicht nicht angezeigt wird — von Hand
-nachzustellen ist deshalb unpraktisch. Für einen einfachen Verbindungstest
-reicht es aber völlig aus zu sehen, dass die Nachricht überhaupt ankommt. Der
-vollständige Ablauf mit echter Bestätigung braucht am Ende eine richtige
-Leitstellen-Software, die dieses Format automatisch spricht (siehe
+## Eine echte Bestätigung von Hand nachstellen
+
+Ein gewöhnliches Meshtastic-Gerät antwortet nicht von selbst mit der
+speziellen Bestätigung, die eine echte Leitstellen-Software später
+automatisch verschicken würde (siehe
+[SenseCAP: Wie eine Meldung ankommt](SenseCAP-Meshtastic)) — das lässt sich
+aber von Hand nachstellen, live erprobt:
+
+1. Am Notmeldeterminal eine Meldung auslösen. Im seriellen Log des Geräts
+   erscheint eine Zeile wie `sendData portnum=256 an !xxxxxxxx (id=0xAABBCCDD, ...)`
+   — die Zeichenfolge nach `id=0x` ist die Kennnummer dieser einen Meldung.
+2. Vom Testgerät aus **als Broadcast** (nicht als Direktnachricht — siehe
+   Kasten unten) auf dem privaten Kanal folgenden Text senden:
+   `LAGE:ACK:AABBCCDD` (die Kennnummer von oben einsetzen).
+3. Das Notmeldeterminal zeigt danach den echten Erfolgsbildschirm.
+
+> ⚠️ **Wichtig: als Broadcast senden, nicht als Direktnachricht.** Moderne
+> Meshtastic-Geräte verweigern Direktnachrichten an Geräte, mit denen noch
+> kein Schlüsselaustausch stattgefunden hat (unser Notmeldeterminal macht das
+> nicht mit) — die Nachricht würde mit einem Fehler wie
+> `PKI_SEND_FAIL_PUBLIC_KEY` abgelehnt. Ein Broadcast auf dem privaten Kanal
+> hat dieses Problem nicht und wird vom Notmeldeterminal genauso als
+> Bestätigung erkannt (es prüft nur, von welchem Gerät die Nachricht kommt
+> und ob die Kennnummer passt — nicht, ob es eine Direktnachricht war).
+
+Für einen einfachen Verbindungstest ohne Erfolgsbildschirm reicht es auch,
+einfach nur zu sehen, dass eine gesendete Testmeldung überhaupt beim
+Testgerät ankommt. Der vollautomatische Ablauf braucht am Ende trotzdem eine
+richtige Leitstellen-Software, die dieses Format von selbst spricht (siehe
 [Was als Nächstes kommt](Roadmap)).
